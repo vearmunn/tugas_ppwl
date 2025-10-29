@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -35,7 +37,12 @@ return view('dashboard');
 
 // User
 Route::get('/', function () {
-return view('user.home');
+
+// return view('user.home');
+return view('home');
 })->name('home');
+
+// Product routes (auto CRUD)
+Route::resource('/products', ProductController::class);
 
 require __DIR__.'/auth.php';
