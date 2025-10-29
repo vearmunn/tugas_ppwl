@@ -14,7 +14,7 @@ return new class extends Migration
     public function up()
     {
         Schema::create('orders', function (Blueprint $table) {
-            $table->integer('id')->primary();
+           $table->id();
             $table->integer('user_id')->nullable()->index('user_id');
             $table->date('tanggal')->nullable();
             $table->decimal('total', 10)->nullable();

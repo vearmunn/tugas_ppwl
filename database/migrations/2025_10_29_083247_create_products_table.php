@@ -14,7 +14,7 @@ return new class extends Migration
     public function up()
     {
         Schema::create('products', function (Blueprint $table) {
-            $table->integer('id')->primary();
+           $table->id();
             $table->integer('kategori_id')->nullable()->index('kategori_id');
             $table->string('nama', 150)->nullable();
             $table->text('deskripsi')->nullable();
