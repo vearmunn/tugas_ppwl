@@ -115,6 +115,13 @@ L14,17 C12.8954305,17 12,16.1045695 12,15 C12,14.5672596 12.1403557,14.1461923
       </ul>
     </li>
 
+    <li class="menu-item">
+      <a href="{{ route('category.index') }}" class="menu-link">
+        <i class="menu-icon tf-icons bx bx-collection"></i>
+        <div data-i18n="Basic">Daftar Kategori</div>
+      </a>
+    </li>
+
     <li class="menu-header small text-uppercase">
       <span class="menu-header-text">Transaksi</span>
     </li>

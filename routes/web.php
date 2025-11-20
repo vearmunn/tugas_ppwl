@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\CategoryController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -38,11 +39,19 @@ return view('dashboard');
 // User
 Route::get('/', function () {
 
-// return view('user.home');
-return view('home');
+return view('user.home');
+// return view('home');
 })->name('home');
 
 // Product routes (auto CRUD)
 Route::resource('/products', ProductController::class);
+
+// Category
+Route::middleware('auth')->group(function () {
+   Route::resource('/category', CategoryController::class);
+});
+
+
+
 
 require __DIR__.'/auth.php';
