@@ -20,7 +20,7 @@ return new class extends Migration
             $table->text("deskripsi");
             $table->decimal("harga");
             $table->integer("stok")->default(0);
-            $table->unsignedBigInteger('kategori_id')->after('id');
+           $table->unsignedBigInteger('kategori_id'); 
             $table->foreign('kategori_id')->references('id')->on('categories')->onDelete('cascade');
             $table->timestamps();
         });

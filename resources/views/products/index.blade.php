@@ -1,40 +1,28 @@
-@extends('layouts.sneat')
+@extends('layouts.app')
 
-@section('title', 'Daftar Kategori')
+@section('title', 'Daftar Produk')
 
 @section('content')
 <div class="container-xxl flex-grow-1 container-p-y">
 
     {{-- Breadcrumb dinamis --}}
     <x-breadcrumb :items="[
-        'Kategori' => route('category.index'),
-        'Daftar Kategori' => ''
+        'Produk' => route('products.index'),
+        'Daftar Produk' => ''
     ]" />
 
-    @if(session('success'))
-    <div class="alert alert-primary alert-dismissible" role="alert">
-        {{ session('success') }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
-    @endif
-
-    <!-- Responsive Table -->
     <div class="card">
-        <div class="card-header d-flex justify-content-between align-items-center">
-            <div class="d-flex align-items-center gap-2">
-                <h5 class="mb-0">Daftar Kategori</h5>
-                <a href="{{ route('category.create') }}" class="btn btn-primary btn-sm">
-                    <i class="bx bx-plus"></i> Tambah Data
-                </a>
-            </div>
 
-            <!-- Search Form -->
-            <form action="{{ route('category.index') }}" method="GET" class="d-flex" style="width: 300px;">
+        {{-- Header + Search --}}
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Daftar Produk</h5>
+
+            <form action="{{ route('products.index') }}" method="GET" class="d-flex" style="width: 300px;">
                 <input 
                     type="text" 
                     name="search"
-                    class="w-75 pr-10 border-gray-300 rounded-md shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200 me-2"
-                    placeholder="Cari..." 
+                    class="form-control me-2"
+                    placeholder="Cari..."
                     value="{{ request('search') }}"
                 >
                 <button class="btn btn-primary btn-sm" type="submit">
@@ -43,29 +31,75 @@
             </form>
         </div>
 
+        {{-- Table --}}
         <div class="card-body">
             <div class="table-responsive text-nowrap">
                 <table class="table table-bordered">
                     <thead>
-                    <tr>
-                        <th>No</th>
-                        <th>Nama</th>
-                        <th>Actions</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($categories as $category)
                         <tr>
-                            <td>{{ $loop->iteration + ($categories->currentPage() - 1) * $categories->perPage() }}</td>
-                            <td>{{ $category->nama }}</td>
+                            <th>No</th>
+                            <th>Foto</th>
+                            <th>Nama</th>
+                            <th>Kategori</th>
+                            <th>Deskripsi</th>
+                            <th>Harga</th>
+                            <th>Stok</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach ($products as $product)
+                        <tr>
+                            {{-- Nomor --}}
+                            <td>{{ $loop->iteration + ($products->currentPage() - 1) * $products->perPage() }}</td>
+
+                            {{-- Foto --}}
                             <td>
-                                <a href="{{ route('category.edit', $category->id) }}" class="btn btn-sm btn-primary">
+                                @if($product->foto)
+                                    <img 
+                                        src="{{ asset('storage/' . $product->foto) }}" 
+                                        alt="{{ $product->nama }}" 
+                                        class="img-thumbnail" 
+                                        width="80"
+                                    />
+                                @else
+                                    <img 
+                                        src="{{ asset('assets/img/default-product.png') }}" 
+                                        alt="Default" 
+                                        class="img-thumbnail" 
+                                        width="80"
+                                    />
+                                @endif
+                            </td>
+
+                            {{-- Nama --}}
+                            <td>{{ $product->nama }}</td>
+
+                            {{-- Kategori --}}
+                            <td>{{ $product->kategori ? $product->kategori->nama : '-' }}</td>
+
+                            {{-- Deskripsi (limit 50 chars) --}}
+                            <td>{{ Str::limit($product->deskripsi, 50) }}</td>
+
+                            {{-- Harga --}}
+                            <td>{{ number_format($product->harga) }}</td>
+
+                            {{-- Stok --}}
+                            <td>{{ $product->stok }}</td>
+
+                            {{-- Actions --}}
+                            <td>
+                                <a 
+                                    href="{{ route('products.edit', $product->id) }}" 
+                                    class="btn btn-sm btn-primary"
+                                >
                                     <i class="bx bx-edit"></i>
                                 </a>
 
                                 <form 
-                                    id="delete-form-{{ $category->id }}" 
-                                    action="{{ route('category.destroy', $category->id) }}" 
+                                    id="delete-form-{{ $product->id }}" 
+                                    action="{{ route('products.destroy', $product->id) }}" 
                                     method="POST" 
                                     style="display:inline;"
                                 >
@@ -74,7 +108,7 @@
                                     <button 
                                         type="button" 
                                         class="btn btn-sm btn-danger"
-                                        onclick="deleteConfirm('{{ $category->id }}', '{{ $category->nama }}')"
+                                        onclick="deleteConfirm('{{ $product->id }}')"
                                     >
                                         <i class="bx bx-trash"></i>
                                     </button>
@@ -83,20 +117,25 @@
                         </tr>
                         @endforeach
                     </tbody>
+
                 </table>
             </div>
 
-            <!-- Pagination -->
+            {{-- Pagination --}}
             <div class="mt-3 d-flex justify-content-center">
-                {{ $categories->links('pagination::bootstrap-5') }}
+                {{ $products->links('pagination::bootstrap-5') }}
             </div>
         </div>
+
     </div>
+
 </div>
 @endsection
 
+
 @push('scripts')
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
 <script>
 function deleteConfirm(id) {
     Swal.fire({
@@ -116,5 +155,3 @@ function deleteConfirm(id) {
 }
 </script>
 @endpush
-
-@stack('scripts')

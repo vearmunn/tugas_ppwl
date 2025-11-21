@@ -17,7 +17,7 @@ class Product extends Model
         'foto',
     ];
 
-    public function category()
+    public function kategori()
     {
         return $this->belongsTo(Category::class, 'kategori_id');
     }

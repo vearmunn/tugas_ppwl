@@ -44,7 +44,10 @@ return view('user.home');
 })->name('home');
 
 // Product routes (auto CRUD)
-Route::resource('/products', ProductController::class);
+Route::middleware('auth')->group(function () {
+   Route::resource('/products', ProductController::class);
+});
+
 
 // Category
 Route::middleware('auth')->group(function () {
